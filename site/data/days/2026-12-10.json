@@ -1,0 +1,674 @@
+{
+ "date": "2026-12-10",
+ "digest": {},
+ "items": [
+  {
+   "id": "5c71a599e42a5db9",
+   "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+   "url": "https://huggingface.co/papers/2612.10052",
+   "summary": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence. When Qwen3-4B-Thinking is post-trained by RLVR on prompts up to 160k tokens, RefMem's accuracy is statistically indistinguishable from that of full memory on six long-context benchmarks, whereas one-shot eviction (DMS) and compaction into text (inspired by MemAgent) are markedly inferior. At the same time, RefMem fits sim3times more context in a training step on an H200, and serves up to 6times more requests at once on SGLang, with 2.2times the throughput. Hence, RefMem holds promise for training on longer contexts with fewer accelerators.",
+   "published": "2026-12-05T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 9,
+    "arxiv_id": "2612.10052"
+   },
+   "relevance": 9,
+   "reliability": 9,
+   "tags": [
+    "llm",
+    "architecture",
+    "optimisation"
+   ],
+   "tldr": "Propose une méthode (RefMem) pour gérer dynamiquement la mémoire KV des Transformers en la rafraîchissant de manière adaptative via une politique d'apprentissage par distillation et renforcement, réduisant la mémoire et la latence tout en maintenant la précision sur des contextes longs (jusqu'à 160k tokens).",
+   "score": 9.1
+  },
+  {
+   "id": "a09b8d1a1d62819d",
+   "title": "Palimpsest: Spatial Belief Improvement through Self-Evolving Agents",
+   "url": "https://huggingface.co/papers/2611.40627",
+   "summary": "Spatial reasoning from video requires integrating partial observations across time and viewpoints. Missing objects and incorrect labels in the initial world can affect multiple answers about the same scene. We introduce Palimpsest, an agent that builds an executable spatial world before receiving any questions. The world links entity names and geometry to their supporting video observations. When an entity has weak support or a question exposes an unresolved reference, the agent revisits relevant views and writes accepted revisions back to the world. Spatial programs then compute answers from the revised records. Across 380 ReVSI scenes, Palimpsest scores 67.2, a gain of 19.9 points over direct video answering with the same model backbone. In a separate test of missing-object recovery, revisions triggered only by other questions improve the score by 7.21 points over the world before recovery. This amounts to 87% of the gain obtained when all questions are allowed to trigger recovery.",
+   "published": "2026-11-29T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2611.40627"
+   },
+   "relevance": 9,
+   "reliability": 8,
+   "tags": [
+    "agents",
+    "architecture"
+   ],
+   "tldr": "Palimpsest est un agent qui construit un monde spatial exécutable à partir de vidéos, révisant dynamiquement ses croyances via des observations complémentaires pour améliorer le raisonnement spatial. Il surpasse les modèles directs de 19,9 points sur 380 scènes ReVSI, avec des gains significatifs en récupération d'objets manquants.",
+   "score": 8.8
+  },
+  {
+   "id": "c4de9412699d4fbf",
+   "title": "Action Decision Models for Computer Use",
+   "url": "https://huggingface.co/papers/2612.11711",
+   "summary": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over 5% with local browsers and 7.2%% under stealth browsers, including about 10%% on WebVoyager. Qwen3.5-9B SFT with ADM reaches 60.1%% success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about 40%% fewer system FLOPs. Reusing the preferences for actor learning improves success by 5.7%% through offline preference training and by up to 8% over outcome-only baselines in online RL on Online-Mind2Web.",
+   "published": "2026-12-06T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 9,
+    "arxiv_id": "2612.11711"
+   },
+   "relevance": 9,
+   "reliability": 8,
+   "tags": [
+    "agents",
+    "robotique"
+   ],
+   "tldr": "Les ADMs (Action Decision Models) améliorent les décisions d'action pour l'utilisation d'ordinateurs en apprenant des préférences d'actions via un enseignant utilisant un regard privilégié. Gains de 5 à 10% sur des benchmarks web (OSWorld-Verified, WebVoyager).",
+   "score": 8.8
+  },
+  {
+   "id": "fec9f37825157e3e",
+   "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+   "url": "https://huggingface.co/papers/2612.09588",
+   "summary": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation. We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that attention consumes, eliminating prediction-induced corrections and creating separate windows for selection and fetching. Learned index compression and a shared, page-aligned KV representation reduce the work within these windows: the index stays in HBM, and each missing KV block requires one 4 KiB SSD read. To bound misses per window, a cache planner shares one exact-LRU HBM pool per GPU across layers and requests and warms it from prefill selections. A GPU-driven transport then batches asynchronous accesses for the remaining misses to local and remote SSDs without per-I/O CPU work at either endpoint. We apply MFlashKV to the 3T-parameter-class production model MiniMax-M4. MFlashKV preserves model accuracy and achieves HBM-level throughput while storing KV on SSDs. Compared with Janus, the state-of-the-art speculative prefetching system, MFlashKV delivers 1.5--1.8times the output throughput and reduces latency per output token by 48-52%.",
+   "published": "2026-12-05T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 2,
+    "arxiv_id": "2612.09588"
+   },
+   "relevance": 9,
+   "reliability": 8,
+   "tags": [
+    "optimisation",
+    "llm"
+   ],
+   "tldr": "Présente *MFlashKV*, une co-conception modèle-infrastructure pour le *sparse attention* en LLM, réduisant la latence de récupération des KV en HBM/SSD via un *lookahead* appris et une compression d'index, sans surcoût mémoire.",
+   "score": 8.8
+  },
+  {
+   "id": "d20b87897c4b58bd",
+   "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+   "url": "https://huggingface.co/papers/2612.13810",
+   "summary": "Autonomous robots operating continuously in open environments must organize behavior around extrinsic and intrinsic goals, deciding when to act, wait, or re-plan. This requires an uninterrupted perception-action loop balancing cognitive capability, responsiveness, and compute cost, avoiding per-step deliberation and fixed schedules that waste idle calls or miss critical events. We present Hy-Embodied-Apexio-1.0, a stratified embodied architecture decoupling an on-demand cognition tier from an always-on perception-action (PerAction) core via top-down delegation and bottom-up escalation. Cognition-Sys2 handles deliberative planning for complex tasks and escalated events, while Cognition-Sys1 grounds routine requests and subgoals in the current scene as goal tokens cached outside the control loop. PerAction unifies three experts in a latent Mixture-of-Transformers (MoT) backbone: a goal-blind Perception Expert, a goal-conditioned Action Expert for control and progress estimation, and an action-conditioned, goal-isolated Prediction Expert forecasting physical consequences during execution and standby. Prediction discrepancies or subgoal completion wake cognition on demand to reassess and re-plan. We pre-train this model family on up to 30.6k effective hours of cross-embodiment robot and human data. In continuous real-world operation, it matches periodic polling at 95% success while cutting Cognition-Sys2's input-token rate by 74%, and detects every scene event with only 5% empty-scene standby wake-ups. Out-of-loop goal caching keeps action latency at 7.8-28.1 ms across scales, faster than all compared VLAs and WAMs. On RoboTwin 2.0, with Cognition-Sys2 guidance, our flagship model reaches 79.4% average success (71.3% Clean-to-Random) at low latency, leading all compared baselines; in real-robot manipulation, it surpasses π_{0.5} by 16.6 percentage points (83.3% vs. 66.7%).",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.13810"
+   },
+   "relevance": 9,
+   "reliability": 7,
+   "tags": [
+    "agents",
+    "robotique"
+   ],
+   "tldr": "Présente une architecture d'agent embodied stratifiée (Hy-Embodied-Apexio-1.0) séparant un noyau perception-action toujours actif d'une couche cognitive à la demande, optimisant l'équilibre entre réactivité et coût calculatoire pour des robots autonomes.",
+   "score": 8.5
+  },
+  {
+   "id": "c854316cba12059e",
+   "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
+   "url": "https://huggingface.co/papers/2612.14415",
+   "summary": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking and +19.33 over LLMLingua-2 at identical token counts; the gains hold on a 14B decoder. Removing one link at equal bytes costs 10.6-15.6 F1 across MuSiQue, HotpotQA, and 2WikiMultiHopQA. Reusing the index across queries makes end-to-end serving 1.16-1.84x faster than full context.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2612.14415"
+   },
+   "relevance": 8,
+   "reliability": 9,
+   "tags": [
+    "llm",
+    "rag"
+   ],
+   "tldr": "Présente *ProofKV*, une méthode compilant des chaînes d'évidence complètes dans la mémoire KV pour les QA multi-sauts, améliorant significativement la précision (+13.32 F1) et réduisant les coûts de calcul par rapport aux méthodes existantes.",
+   "score": 8.5
+  },
+  {
+   "id": "ac33022e59203d7d",
+   "title": "Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers",
+   "url": "https://huggingface.co/papers/2611.41556",
+   "summary": "Open LLMs are heavily remixed, so their lineages are difficult to trace. Existing weight-based model lineage measurements are restricted to models of the same size or tokenizers or do not properly handle model symmetries. Output-based lineage measurements cannot distinguish weight descent from distillation. We introduce Spanner (D), a weights-only pseudometric that projects attention and MLP invariants onto shared tokens and compares layer spans with Yanai's GCD. Spanner compares LLMs across architectures, tokenizers, and dimensions while ignoring symmetries such as residual stream rotation that do not change the models' outputs. We show that D is invariant to model symmetries, that D^2 is an effective measurement of cumulative learning rate on Pythia (R^2 = 0.98), and that D is competitive with or outperforms published baselines (0.991 AUROC on AWM, 0.889 on LLM Biometrics). We also show that D separates weight descent from behavioral convergence. We use D to audit a set of open models on the Hugging Face Hub and find several models with potentially misattributed parents. Excluding download time, D can calculate a full distance matrix between 1,000 8B models in about 17 hours for $30 on a Hugging Face l40sx1, so our method enables large-scale open model lineage tracing and auditing.",
+   "published": "2026-11-29T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2611.41556"
+   },
+   "relevance": 8,
+   "reliability": 8,
+   "tags": [
+    "llm",
+    "architecture",
+    "outils"
+   ],
+   "tldr": "Spanner introduit une métrique de distance basée sur les poids pour tracer les lignées de LLMs (architecture, tokenizers), distinguant les descentes de poids des convergences comportementales. Évalue 1000 modèles 8B en 17h, avec une précision de 0,991 AUROC sur AWM.",
+   "score": 8.2
+  },
+  {
+   "id": "f68de77d89266610",
+   "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+   "url": "https://huggingface.co/papers/2612.13801",
+   "summary": "Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens -- and is open-sourced under the MIT license.",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 7,
+    "arxiv_id": "2612.13801"
+   },
+   "relevance": 8,
+   "reliability": 8,
+   "tags": [
+    "optimisation",
+    "outils"
+   ],
+   "tldr": "Démontre que l'efficacité des *harnesses* d'agents de codage varie fortement (jusqu'à 3x de tokens utilisés) et propose *MiniMax Code*, un système optimisé sur trois couches (tokens, attention, réutilisation) atteignant une qualité similaire à Claude Code avec 57% de tokens en moins.",
+   "score": 8.2
+  },
+  {
+   "id": "18d11ee64078d56d",
+   "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+   "url": "https://huggingface.co/papers/2612.15467",
+   "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 5,
+    "arxiv_id": "2612.15467"
+   },
+   "relevance": 8,
+   "reliability": 8,
+   "tags": [
+    "llm",
+    "architecture",
+    "optimisation"
+   ],
+   "tldr": "Introduit MixLoop, un système de serve pour modèles récurrents (LoopLMs) permettant de servir des requêtes avec des budgets de calcul hétérogènes via des adaptations par rang faible spécifiques à la profondeur, optimisant le compromis précision/latence.",
+   "score": 8.2
+  },
+  {
+   "id": "711e63eda1bbcd64",
+   "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+   "url": "https://huggingface.co/papers/2612.03679",
+   "summary": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and compression rate as a unified feedback signal. Empirical evaluations across various setups show that LEAN consistently achieves competitive RAG performance with high compression rates and extremely low compression latency compared to major baselines. Notably, these benefits become more evident as retrieval depth increases, as it discards a large portion of irrelevant content while maintaining essential cues. Furthermore, evidence-level analyses demonstrate LEAN's capacity to discriminate between supporting evidence and misleading distractors in noise-intensive environments. Our code and model are available at https://github.com/dltmddbs100/LEAN.",
+   "published": "2026-12-01T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.03679"
+   },
+   "relevance": 8,
+   "reliability": 8,
+   "tags": [
+    "rag",
+    "optimisation",
+    "outils"
+   ],
+   "tldr": "Introduit LEAN, un cadre léger de compression de contexte pour RAG optimisé par RL, équilibrant préservation des preuves, réduction de taille et faible latence, surpassant les baselines en compression et performance.",
+   "score": 8.2
+  },
+  {
+   "id": "33e2797ed5541024",
+   "title": "infinitary-labs/infinitary-apps",
+   "url": "https://github.com/infinitary-labs/infinitary-apps",
+   "summary": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion.",
+   "published": "2026-11-19T16:28:22Z",
+   "source": "github-trending-ai",
+   "source_label": "GitHub",
+   "source_weight": 1,
+   "extra": {
+    "stars": 901,
+    "language": "TypeScript"
+   },
+   "relevance": 9,
+   "reliability": 7,
+   "tags": [
+    "agents",
+    "outils"
+   ],
+   "tldr": "Studio IA open-source avec une équipe d'agents autonomes, disponible en desktop et mobile. Approche multi-agents innovante mais nécessite une évaluation approfondie.",
+   "score": 8.0
+  },
+  {
+   "id": "5e9ce91e5a14f9b3",
+   "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
+   "url": "https://huggingface.co/papers/2612.14093",
+   "summary": "Long-lived agent memory fails after indexing, not only during retrieval: sources go stale or get retracted, shared entities bridge conflicting eras, flat entity graphs lose thematic structure, and schemas drift unchecked. Destructive overwrites erase historical recall, while SQL DELETE breaks least-privilege audit databases. post-graph-rag (v1.23-v1.27) adds three strictly additive lifecycle layers inside one PostgreSQL database. Continuous-time Signals store unbounded latent direct and propagated accumulators with exact half-life decay, bounded tanh readout, bi-temporal and hub-safe ripples, and zero-residual retraction. A three-layer Concept overlay builds acyclic taxonomic DAGs and risk-tiered self-auditing ontologies. UPDATE-only tombstoning and batched provenance enforce least-privilege governance. Across seven paired PostgreSQL 18 suites (frontier gemini-3.6-flash with an independent three-judge panel plus local models), we isolate each mechanism on fixed graphs. On all 78 LongMemEval knowledge-update instances, relation signals reach 97.44 percent accuracy with 100 percent rank neutrality, while hard chunk filtering reveals a destructive-overwrite cliff on historical/comparative queries (100.0 percent to 28.6 percent, McNemar p = 0.0020). Across five Boeing 10-K filings, naive retraction poisons 63.9 percent of shared hubs and cuts relations by 91.0 percent; hub-safe protection spares 36/36 hubs, and pre-top-k UPDATE-only tombstoning reaches 100.0 percent unanimous accuracy with 1.0000 provenance accuracy and zero deletes. Concept overlays add +12.5 points on thematic synthesis (64.9 percent blind pairwise win rate) with 100 percent dossier suppression, safe-tier ontology promotion flags 12 signature violations, and six-partition retrieval sustains 14.62 QPS with 0.0 percent leakage. Code: https://github.com/crajah/post-graph-rag, https://github.com/crajah/post-graph",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.14093"
+   },
+   "relevance": 8,
+   "reliability": 7,
+   "tags": [
+    "agents",
+    "architecture",
+    "outils"
+   ],
+   "tldr": "post-graph-rag propose un système de mémoire pour agents long-lived dans PostgreSQL, avec décadence temporelle, ontologies auto-auditables et gouvernance stricte. Atteint 97,44% de précision sur LongMemEval, avec des mécanismes de rétraction et provenance.",
+   "score": 7.9
+  },
+  {
+   "id": "80d429c48a34177c",
+   "title": "The Erasure Index: Your Model Still Remembers What It Unlearned",
+   "url": "https://huggingface.co/papers/2612.05870",
+   "summary": "Unlearning benchmarks check whether a model stops producing target facts, which cannot separate removed from hidden knowledge. We show that the cost of relearning can tell them apart. The Erasure Index (EI) divides the steps to relearn forgotten facts by the steps the model needed before unlearning to learn invented facts. We audit three model families (4B to 8B), six methods and three factual question-answering benchmarks, after fine-tuning each model to answer the forget and retain facts. Where this can be settled, facts are hidden, not removed. On TOFU, checkpoints that forget cleanly relearn facts in 16-31% of the steps a model trained without them needs. Training on half the forgotten facts restores some of the other half, and repeating the question lifts one checkpoint's forget recall from 0.08 to 0.78. Of the 24 configurations that forget cleanly at every seed, 15 relearn faster than a small invented set is learned, at all seeds. The others relearn more slowly at some or all seeds, but none shows removal: their cost comes with factors such as instability under data shuffling or a diverging optimizer. On RWKU, all four single-seed results that look like erasure come with broken generation, so high relearning cost alone does not show erasure.",
+   "published": "2026-12-02T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 23,
+    "arxiv_id": "2612.05870"
+   },
+   "relevance": 7,
+   "reliability": 9,
+   "tags": [
+    "interpretabilite",
+    "llm"
+   ],
+   "tldr": "Introduit l'*Erasure Index* (EI) pour distinguer l'effacement réel de la mémorisation cachée dans les modèles après *unlearning*, révélant que la plupart des méthodes masquent plutôt qu'elles n'effacent les connaissances.",
+   "score": 7.9
+  },
+  {
+   "id": "903c930a6d0eac80",
+   "title": "AuthorityKV: Preventing Authority Reversals in KV-Cache Compression",
+   "url": "https://huggingface.co/papers/2612.14376",
+   "summary": "KV-cache compression keeps the prompt tokens a scorer finds most recent or most salient and evicts the rest. But a prompt is not a flat list of tokens: system and developer instructions must override conflicting text from users, tools, and retrieved documents. We show that compression can silently break this order. In a compression-induced authority reversal, a model that follows the governing instruction with its full cache follows the conflicting, lower-authority instruction once the cache is compressed. Across three instruction-tuned models, three widely used compressors reverse 2,055 of 7,200 decisions that the uncompressed models get right. AuthorityKV is a training-free rule that plugs into any score-based compressor at an unchanged budget: protected spans are kept first, demoted spans are evicted first, and the original scorer ranks everything in between. With only the chat roles and source provenance an orchestrator already holds, it removes 91% of the reversals; with a sentence-level injection detector and no annotation, 97%; with annotated span boundaries, all of them. The same rule raises system-prompt compliance on System-IFEval and stops injected instructions on LongBench while keeping the answer in the cache. Results hold on a 14B model and under two tie-breaking rules.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.14376"
+   },
+   "relevance": 7,
+   "reliability": 9,
+   "tags": [
+    "optimisation",
+    "llm"
+   ],
+   "tldr": "Propose *AuthorityKV*, une règle sans entraînement pour éviter les inversions d'autorité dans la compression du KV-cache des LLM, restaurant 91-100% de la conformité aux instructions système via des règles basées sur les rôles de chat.",
+   "score": 7.9
+  },
+  {
+   "id": "5ab23ef4182dface",
+   "title": "Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations",
+   "url": "https://huggingface.co/papers/2612.14001",
+   "summary": "Frozen vision foundation models provide dense representations for downstream segmentation, yet these representations are typically used in full. Random-subset analyses reveal diffuse redundancy but leave open whether rare native supports can sustain strong performance at extreme sparsity. We define a support as a fixed dataset-level subset of the original spatial feature maps, physically remove all other channels, discard the discovery model, and train a fresh decoder from scratch. We use coarse-to-fine backward search with fresh-decoder acceptance to identify candidate supports. On ACDC with frozen DINOv3 features, four of 384 native channels achieve a development Dice of 0.787, compared with 0.807 for the full representation. None of 512 uniformly sampled four-channel supports reaches this score. On unseen patients, the fixed support retains 95.2% of full-decoder Dice. Across ten additional discovery runs, independently selected supports contain five to eight channels, each retaining at least 95% of its corresponding full-decoder test Dice. Excluding the four primary support coordinates, a separate search recovers a 13-channel support with comparable performance, demonstrating non-uniqueness. The same qualitative sparse-support phenomenon recurs on COCO, ADE20K, M&Ms, MSD Liver, and G1020, spanning distinct anatomical targets, imaging settings, and visual domains, although sparsity varies across tasks. With a freshly trained decoder, the ACDC support also transfers directly to M&Ms. These results indicate that redundancy in frozen dense representations is highly structured: broadly distributed task information can coexist with rare, non-unique, highly capable native supports. Code will be released on GitHub after the review process.",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2612.14001"
+   },
+   "relevance": 7,
+   "reliability": 8,
+   "tags": [
+    "optimisation",
+    "vision"
+   ],
+   "tldr": "Rare mais Suffisant montre que 4 canaux sur 384 dans les représentations vision gelées (DINOv3) suffisent pour atteindre 95,2% des performances du modèle complet sur ACDC, avec une généralisation robuste aux patients non vus.",
+   "score": 7.6
+  },
+  {
+   "id": "d338b4ef2340fbd2",
+   "title": "MaskWM: Object-Centric World Modeling via Mask-Derived Geometry",
+   "url": "https://huggingface.co/papers/2612.07627",
+   "summary": "A key question in visual world modeling is how to represent objects to predict their motion and interactions. Many object-centric world models encode geometry implicitly in learned slots or estimate explicit geometric attributes with learned encoders. We introduce MaskWM, an object-centric world model that constructs one state for each tracked object from the masks of a frozen segmentation model. Each state combines explicit 5D geometry computed from the moments of the object's mask, capturing center, size, orientation, and elongation, with appearance features pooled within the same mask from a frozen visual encoder. A causal tracker maintains object correspondence across frames, and a Transformer-based dynamics predictor, trained without image reconstruction, autoregressively forecasts per-step changes in geometry and appearance. Compared with the evaluated object-centric world models, MaskWM reduces object-center trajectory error on synthetic and real-world videos, improves foreground mask overlap in future frames, and achieves higher accuracy on predictive questions in physical reasoning benchmarks. Ablations show that mask-derived geometry substantially reduces trajectory error and complements appearance features in physical reasoning.",
+   "published": "2026-12-03T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 8,
+    "arxiv_id": "2612.07627"
+   },
+   "relevance": 7,
+   "reliability": 8,
+   "tags": [
+    "vision",
+    "architecture",
+    "robotique"
+   ],
+   "tldr": "Présente MaskWM, un modèle de monde centré objet utilisant des masques statiques pour encoder la géométrie 5D (position, taille, orientation) et prédire les mouvements futurs via un prédicteur dynamique, améliorant la précision des trajectoires et la compréhension physique.",
+   "score": 7.6
+  },
+  {
+   "id": "ea0fbdb00d424d48",
+   "title": "StreamTAP3D: Streaming 3D Point Tracking with Hybrid Memory",
+   "url": "https://huggingface.co/papers/2611.41415",
+   "summary": "Perceiving 3D motion in live video calls for point tracking that responds to each frame as it arrives, without waiting for future observations. Many existing methods rely on offline full-video processing or multi-frame sliding windows, incurring lookahead latency or memory costs that grow with video length. We present StreamTAP3D, a streaming framework that tracks 3D query points from monocular RGB video strictly causally under a bounded memory budget. To capture temporal context, we introduce a hybrid long-short-term streaming memory that compresses long-term trajectory history into constant-size states while retaining fine-grained short-term motion context. To stabilize 3D refinement under noisy online geometry, we design a coupled 2D-3D streaming architecture that uses geometry-independent 2D predictions to guide 3D iterative refinement and promote 2D-3D consistency, while letting the 3D branch benefit from abundant 2D tracking data. Given 384x512 video streams, StreamTAP3D tracks 256 points at 17 FPS under 10 GB of VRAM, including the cost of streaming reconstruction. Extensive experiments across four 3D tracking datasets demonstrate that StreamTAP3D, with zero lookahead latency, remains competitive with offline and sliding-window methods that access future frames.",
+   "published": "2026-11-29T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 5,
+    "arxiv_id": "2611.41415"
+   },
+   "relevance": 7,
+   "reliability": 8,
+   "tags": [
+    "vision",
+    "robotique",
+    "optimisation"
+   ],
+   "tldr": "Propose StreamTAP3D, un framework de suivi 3D de points en streaming avec mémoire hybride (long/court terme) et architecture 2D-3D couplée, permettant un suivi causal en temps réel (17 FPS) sous 10 Go de VRAM.",
+   "score": 7.6
+  },
+  {
+   "id": "de1cf3a6b0a7fd54",
+   "title": "QuarkLocksmithDetect/AI-Engineering-Lab",
+   "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+   "summary": "AI Engineering Lab collects tutorials and example projects for learning about LLMs, RAG, and real-world AI agents.",
+   "published": "2026-12-09T13:15:21Z",
+   "source": "github-trending-ai",
+   "source_label": "GitHub",
+   "source_weight": 1,
+   "extra": {
+    "stars": 121,
+    "language": null
+   },
+   "relevance": 8,
+   "reliability": 7,
+   "tags": [
+    "llm",
+    "rag",
+    "agents"
+   ],
+   "tldr": "Laboratoire open-source compilant des tutoriels et projets concrets sur les LLM, RAG et agents IA. Ressource pédagogique solide mais dépendante de contributions communautaires.",
+   "score": 7.4
+  },
+  {
+   "id": "8cde6826aab4e2ce",
+   "title": "raingracklegive/AI-Engineering-Workshop",
+   "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+   "summary": "AI Engineering Workshop brings together hands-on tutorials and projects covering LLMs, RAG, MCP, and AI agents.",
+   "published": "2026-12-09T13:15:27Z",
+   "source": "github-trending-ai",
+   "source_label": "GitHub",
+   "source_weight": 1,
+   "extra": {
+    "stars": 116,
+    "language": null
+   },
+   "relevance": 8,
+   "reliability": 7,
+   "tags": [
+    "llm",
+    "rag",
+    "agents"
+   ],
+   "tldr": "Atelier pratique regroupant des tutoriels et projets sur les LLM, RAG, MCP et agents IA. Approche hands-on pertinente pour l'écosystème IA moderne.",
+   "score": 7.4
+  },
+  {
+   "id": "e327d0bf7b2bd2db",
+   "title": "wrong-nebula/sculta",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "summary": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+   "published": "2026-12-02T18:09:07Z",
+   "source": "github-trending-ai",
+   "source_label": "GitHub",
+   "source_weight": 1,
+   "extra": {
+    "stars": 17414,
+    "language": "Rust"
+   },
+   "relevance": 7,
+   "reliability": 9,
+   "tags": [
+    "robotique",
+    "outils"
+   ],
+   "tldr": "Moteur 3D open-source en Rust (1.2 Mo) pour agents IA, alternative légère à Blender headless. Intéressant pour la robotique et les applications embarquées.",
+   "score": 7.4
+  },
+  {
+   "id": "bfd89f486c47b580",
+   "title": "Behavioral Hijacking of World Models",
+   "url": "https://huggingface.co/papers/2612.04135",
+   "summary": "Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions. We study targeted behavioral hijacking, in which an attacker exploits this vulnerability by altering only the initial observation with an imperceptible perturbation to induce an attacker-specified behavior, while the model weights and the original instruction or action sequence remain unchanged. We propose SPiCA (Semantic-Pixel Cascaded Attack), a two-stage framework that aligns semantic responses and denoiser predictions with the target behavior, followed by adversarial input synthesis. We also introduce BHBench, a benchmark of 78 paired source-target behaviors spanning language-conditioned robotic manipulation and action-conditioned gaming. SPiCA achieves targeted success rates of 76.9% on ViDAR and 89.7% on ForgeWM, and 71.8% on ViDAR when generated videos are executed in simulation through a frozen inverse-dynamics model. On ViDAR, it exceeds the strongest baseline, VPH, by 41.0 percentage points while reducing input mean squared error by 99.4%, despite imposing no norm constraint. The attacks transfer weakly to a further-trained derivative model, and input resizing suppresses them, although resizing-aware optimization partially restores their attack effectiveness. These results identify the initial observation as a security-critical interface of world models, even when model weights and task conditions are protected.",
+   "published": "2026-12-01T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 8,
+    "arxiv_id": "2612.04135"
+   },
+   "relevance": 7,
+   "reliability": 7,
+   "tags": [
+    "architecture"
+   ],
+   "tldr": "SPiCA démontre une vulnérabilité des modèles de monde vidéo génératifs à des perturbations imperceptibles, permettant de forcer un comportement cible via des attaques sémantiques-pixel. Atteint 76,9% de succès sur ViDAR et 89,7% sur ForgeWM, avec un benchmark BHBench dédié.",
+   "score": 7.3
+  },
+  {
+   "id": "bb001b70dc3a35c6",
+   "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+   "url": "https://huggingface.co/papers/2612.15426",
+   "summary": "3D reconstruction from images is a fundamentally ambiguous task. Ground-truth 3D representations are rarely available, and reconstructions are vulnerable to errors and uncertainties arising from multiple sources, including sparse views, occlusions, and optimization effects. Existing uncertainty methods provide a variety of scores, but are often designed around particular sources of error or downstream applications. We instead propose conformal prediction as a flexible and unifying approach for calibrating such scores in the predictive image space, where ground-truth views are available. Our approach accommodates a wide range of uncertainty scores and yields pixel-wise prediction sets for novel views with finite-sample, distribution-free coverage guarantees. Applied to 3D Gaussian Splatting, we demonstrate its use through calibrated uncertainty maps and downstream tasks such as active view selection, free-space assertion, and risk-controlled pruning. Overall, our results position conformal prediction as a convenient framework for uncertainty-aware decision-making in 3D reconstruction.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2612.15426"
+   },
+   "relevance": 6,
+   "reliability": 9,
+   "tags": [
+    "vision",
+    "interpretabilite"
+   ],
+   "tldr": "Propose une méthode basée sur la prédiction conforme pour calibrer les scores d'incertitude en reconstruction 3D par *Gaussian Splatting*, offrant des garanties théoriques et des applications pratiques comme la sélection active de vues ou l'élagage contrôlé des risques.",
+   "score": 7.3
+  },
+  {
+   "id": "e810e9620df1634b",
+   "title": "WaDi: Weight Direction-aware Distillation for Few-step Visual Generation",
+   "url": "https://huggingface.co/papers/2612.12549",
+   "summary": "Despite the impressive performance of diffusion models in image and video generation, their slow inference limits practical deployment. Recent works accelerate inference by distilling multi-step diffusion into one- or few-step generators. To better understand the distillation mechanism, we analyze U-Net/DiT weight changes between one-step image generators and their multi-step teacher counterparts. Our analysis reveals that changes in weight direction far exceed those in weight norm and exhibit a low-rank structure, suggesting that direction is a key factor in distillation. We further observe similar direction-dominated weight changes in few-step video distillation. Motivated by this insight, we propose the Low-rank Rotation of weight Direction (LoRaD), a parameter-efficient adapter tailored to diffusion distillation. LoRaD models these structured directional changes with learnable rotations whose angle matrix is factorized into two low-rank matrices. We further integrate LoRaD into Variational Score Distillation (VSD), resulting in Weight Direction-aware Distillation (WaDi), a parameter-efficient diffusion distillation framework. For one-step image generation, WaDi achieves state-of-the-art (SOTA) FID scores on COCO 2014 and COCO 2017 while training only about 10% of the U-Net/DiT parameters. Furthermore, the distilled model also plugs into downstream pipelines such as ControlNet. For four-step video generation, WaDi achieves SOTA VBench Total Scores in both bidirectional and causal settings on Wan2.1 while training only about 20% of the DiT parameters. WaDi further scales to the 33B MiniMax-H3 audio-video model, achieving the highest Total Score on VideoGen-Eval. Code is available at https://github.com/gudaochangsheng/WaDi.",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2612.12549"
+   },
+   "relevance": 7,
+   "reliability": 7,
+   "tags": [
+    "vision",
+    "optimisation",
+    "outils"
+   ],
+   "tldr": "Propose WaDi, une méthode de distillation pour la génération visuelle en quelques étapes (1-2) basée sur l'analyse des changements directionnels des poids (LoRaD), réduisant la latence tout en maintenant la qualité par rapport aux modèles multi-étapes.",
+   "score": 7.3
+  },
+  {
+   "id": "1bfd07aab824218a",
+   "title": "Accurate, robust transcription for real-world audio",
+   "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+   "summary": "",
+   "published": "2026-12-10T17:06:40+00:00",
+   "source": "deepmind-blog",
+   "source_label": "DeepMind",
+   "source_weight": 2,
+   "extra": {},
+   "relevance": 6,
+   "reliability": 9,
+   "tags": [
+    "audio",
+    "optimisation"
+   ],
+   "tldr": "DeepMind annonce une avancée dans la transcription audio robuste pour des conditions réelles, potentiellement liée à des optimisations d'inférence ou de modèles audio, mais sans détails techniques fournis.",
+   "score": 7.3
+  },
+  {
+   "id": "bd4a00c3ec3aba00",
+   "title": "GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion",
+   "url": "https://huggingface.co/papers/2612.08438",
+   "summary": "Sparse-view 3D Gaussian splatting (3DGS) renders often suffer from floaters, blur, and missing geometry. Diffusion models adapted to refine 3DGS renders can mitigate such artifacts. However, refiners built on single-view or video diffusion models lack explicit geometric supervision and can hallucinate content inconsistent with the training views. We introduce GeoFix, which instead refines renders in the latent space of a geometric foundation model trained on multi-view 3D reconstruction tasks. This provides a geometry-aware representation for relating the degraded render to the training views. GeoFix also warps all training views into the target camera and uses the resulting pixel-aligned image, together with the nearest training views, to guide refinement. Our approach achieves state-of-the-art performance across a range of metrics and datasets, with the highest PSNR on the held-out DL3DV test set (20.44 vs. 18.13 dB for the best prior method) and on six unseen datasets, with the largest gains on nuScenes (19.89 vs. 17.54 dB) and RealEstate10K (23.36 vs. 21.17 dB).",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 0,
+    "arxiv_id": "2612.08438"
+   },
+   "relevance": 6,
+   "reliability": 8,
+   "tags": [
+    "vision",
+    "architecture"
+   ],
+   "tldr": "GeoFix améliore les rendus 3DGS à vues éparses via un modèle de diffusion géométrique multi-vues, réduisant les artefacts (floaters, flou) et atteignant 20,44 dB de PSNR sur DL3DV (vs 18,13 pour l'état de l'art).",
+   "score": 7.0
+  },
+  {
+   "id": "7f2b62891c8c10ce",
+   "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
+   "url": "https://huggingface.co/papers/2612.15485",
+   "summary": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of each view toward their distractor-free counterparts, requiring no distractor masks at inference. A novel-view synthesis branch and distractor-aware supervised contrastive loss aid cross-view completion, while token-wise adaptive inference enables efficient sampling. We also construct Distract3D, a paired clean-distractor dataset where inserted objects act as transient distractors or as static objects, forcing the model to distinguish them by cross-view consistency. Experiments on real-world distractor benchmarks demonstrate the effectiveness of DiFF3R.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 21,
+    "arxiv_id": "2612.15485"
+   },
+   "relevance": 6,
+   "reliability": 8,
+   "tags": [
+    "vision",
+    "architecture"
+   ],
+   "tldr": "Présente DiFF3R, un modèle de reconstruction 3D sans distracteurs utilisant un espace de features 3D pour compléter les régions occultées, évitant les trous dans la reconstruction sans masques de distracteurs en inférence.",
+   "score": 7.0
+  },
+  {
+   "id": "03d88a86c9e740d2",
+   "title": "CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction",
+   "url": "https://huggingface.co/papers/2612.15486",
+   "summary": "Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight adapter that refines the representation of a frozen, pretrained reconstruction model and thereby enabling fine-grained high-resolution reconstruction. Our core innovation is to decouple high-resolution spatial detail from multi-frame reasoning, by injecting features from a frozen 2D foundation model into intermediate encoder blocks. This enables the frozen decoder to read out sharp, high-resolution geometry without costly retraining and bypassing the need for scarce and expensive high-resolution 3D and 4D data. Applied to D4RT and without additional high-resolution supervision, CROSSBOW improves video depth and point map accuracy, yielding remarkably sharp geometry that recovers thin structures, separates visually similar surfaces, and delineates clean object boundaries against the sky.",
+   "published": "2026-12-08T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 27,
+    "arxiv_id": "2612.15486"
+   },
+   "relevance": 6,
+   "reliability": 8,
+   "tags": [
+    "vision",
+    "architecture"
+   ],
+   "tldr": "Introduit CROSSBOW, un adaptateur léger pour affiner les représentations 4D gelées, améliorant la reconstruction haute résolution (détails fins, bords nets) sans réentraînement coûteux ni données 3D/4D haute résolution supplémentaires.",
+   "score": 7.0
+  },
+  {
+   "id": "fdd82de8da477a0b",
+   "title": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models",
+   "url": "https://huggingface.co/papers/2612.12407",
+   "summary": "Given an input X, a large language model (LLM) outputs the probability P(Y mid X) that an output Y will follow. An LLM uses such probabilities to generate text, and a user may interpret a high probability as confidence that the output is correct. Yet P(Y mid X) can be high even when X is not relevant to the truth of Y. Confirmation theory treats probability and relevance as two dimensions of argument strength. We adapt a relevance measure for LLMs and ask two questions: (1) Does the relevance score R(Y, X) distinguish sound arguments from unsound ones better than probability P(Y mid X)? Sound arguments are arguments with true completed sentences (e.g., X = \"The capital of France is\" and Y = \"Paris\"). (2) How much overlap and absorption is there between probability and relevance (in separating sound from unsound arguments)? We answer these questions using 27 instruction-tuned LLMs from six families, ranging from 135 million to 72 billion parameters, and templated arguments built from PopQA. First, relevance distinguishes sound from unsound arguments better than probability alone in 26 of 27 LLMs (significantly in 22 after FDR correction). The gap is largest among models with fewer than 2 billion total parameters, where average precision is 0.78 for relevance and 0.67 for probability. Among LLMs with more than 13 billion parameters, the gap averages 0.03. Second, in LLMs with fewer than 2 billion total parameters, probability captures about 23% of what relevance explains about whether an argument is sound. In LLMs with more than 13 billion parameters, that figure rises to 50%. LLMs with more parameters tend to show greater overlap between probability and relevance scores. After accounting for similarities within model families, we find no clear evidence that vocabulary size or the LLMs' width-to-depth ratio explains this additional overlap.",
+   "published": "2026-12-07T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.12407"
+   },
+   "relevance": 6,
+   "reliability": 7,
+   "tags": [
+    "interpretabilite",
+    "llm"
+   ],
+   "tldr": "Cette étude compare la pertinence (relevance) et la probabilité conditionnelle (P(Y|X)) dans les LLMs pour évaluer la force des arguments. La pertinence distingue mieux les arguments valides des invalides dans 26 des 27 modèles testés, avec des écarts significatifs pour les petits modèles.",
+   "score": 6.7
+  },
+  {
+   "id": "52520d6477ff75c8",
+   "title": "Reading and Writing: Testing Natural Language as a Causal Channel for Refusal",
+   "url": "https://huggingface.co/papers/2612.08720",
+   "summary": "Natural Language Autoencoders (NLAs) translate internal activations into fluent English, yet prior audits show that fluency does not guarantee faithfulness. We evaluate an inherited write-back channel as a causal check by encoding contrasting English descriptions through the NLA reconstructor, injecting their difference, and testing refusal against matched controls. On Qwen2.5-7B-Instruct, two human-authored sentences move refusal at layer 20 (median ρ= +0.612) and layer 21 (+0.412, zero degenerate outputs), whereas placebos and ActAdd read +0.000. Writing back a direction built from the NLA's own readings also moves refusal (+0.756 versus +0.000 with shuffled labels), and both directions preserve matched GSM8K accuracy where refusal drops. Injecting the written pair raises refusal from 38% to 70% on hedged replies missed by an output monitor, and our controls replace isotropic random vectors with in-subspace draws. Aggregate movement does not prove single-reading faithfulness, the written pair fails on Gemma-3-12B, and retraining removes harm terms, making this pre-registered evaluation protocol our portable contribution.",
+   "published": "2026-12-04T19:00:00.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.08720"
+   },
+   "relevance": 6,
+   "reliability": 7,
+   "tags": [
+    "interpretabilite",
+    "llm",
+    "regulation"
+   ],
+   "tldr": "Évalue l'utilisation du langage naturel comme canal causal pour le refus dans les modèles (NLAs), montrant que l'injection de directions écrites peut modifier le comportement de refus sans altérer les performances sur des tâches comme GSM8K, avec des limites sur la généralisation.",
+   "score": 6.7
+  },
+  {
+   "id": "f4e38e02421d51ad",
+   "title": "How Predictable Is Expert Routing in MoE Models?",
+   "url": "https://huggingface.co/papers/2612.13265",
+   "summary": "Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing. Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.",
+   "published": "2026-12-08T09:26:19.000Z",
+   "source": "hf-daily-papers",
+   "source_label": "HF Daily Papers",
+   "source_weight": 2,
+   "extra": {
+    "upvotes": 1,
+    "arxiv_id": "2612.13265"
+   },
+   "relevance": 6,
+   "reliability": 7,
+   "tags": [
+    "llm",
+    "architecture",
+    "optimisation"
+   ],
+   "tldr": "Analyse la prédictibilité du routage expert dans les modèles MoE, montrant que ~90% des experts pour le token suivant sont prévisibles, avec des gains concrets (12-14% de temps de décodage) en exploitant cette prédictibilité.",
+   "score": 6.7
+  }
+ ]
+}
